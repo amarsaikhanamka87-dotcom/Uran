@@ -1,0 +1,24 @@
+export const patternText = {
+  pieces: { front: "FRONT", back: "BACK", sleeve: "SLEEVE", neckband: "NECKBAND" },
+  cut: { fold: "CUT 1 ON FOLD", pair: "CUT 2 (MIRRORED)", single: "CUT 1 · RIB" },
+  allowance: "Seam {sa} cm included · Hem 2.5 cm",
+  placeOnFold: "PLACE ON FOLD",
+  foldLine: "fold line",
+  grainline: "GRAINLINE",
+  dims: {
+    quarterChest: "¼ chest {value} cm",
+    length: "Length {value} cm",
+    shoulder: "Shoulder {value} cm",
+    bicep: "Upper arm {value} cm",
+    cap: "Cap {value} cm",
+    bandLength: "Band {value} cm",
+    bandWidth: "{value} cm",
+  },
+  print: {
+    title: "Sewing pattern – A4 pages",
+    intro: "Print at 100% / Actual size (not “fit to page”). Choose “Save as PDF” to keep a file. Check that the test square is exactly 5 cm, trim one margin of each page and tape the pages together along the dashed overlap.",
+    square: "5 × 5 cm test square",
+    map: "Page map ({columns} × {rows} pages):",
+    tile: "{name} · row {row}/{rows} · column {column}/{columns} · overlap 1 cm",
+  },
+};

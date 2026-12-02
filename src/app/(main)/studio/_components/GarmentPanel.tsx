@@ -1,0 +1,56 @@
+import dynamic from "next/dynamic";
+import { useDictionary } from "@/lib/i18n/useDictionary";
+import type { DraftedPattern, GarmentSpec, PieceId } from "@/types/pattern";
+import { useCameraView } from "../_features/useCameraView";
+import ExplodeToggle from "./ExplodeToggle";
+import ViewerControls from "./ViewerControls";
+import ViewerLoading from "./ViewerLoading";
+
+// three.js is large and browser-only: load it on the client, after the page is interactive.
+const GarmentViewer = dynamic(() => import("./GarmentViewer"), { ssr: false, loading: ViewerLoading });
+
+type GarmentPanelProps = {
+  spec: GarmentSpec;
+  pattern: DraftedPattern;
+  fabricHex: string;
+  selection: {
+    selectedPiece: PieceId | null;
+    isExploded: boolean;
+    clickGarmentPiece: (piece: PieceId) => void;
+    toggleExploded: () => void;
+  };
+};
+
+export default function GarmentPanel({ spec, pattern, fabricHex, selection }: GarmentPanelProps) {
+  const t = useDictionary();
+  const camera = useCameraView();
+
+  return (
+    <section aria-label="3D" className="stage relative min-h-[60vh] min-w-0 flex-1 lg:min-h-0">
+      <div className="absolute inset-0">
+        <GarmentViewer
+          spec={spec}
+          pattern={pattern}
+          fabricHex={fabricHex}
+          view={camera.view}
+          viewRequest={camera.request}
+          isExploded={selection.isExploded}
+          selectedPiece={selection.selectedPiece}
+          onPick={selection.clickGarmentPiece}
+        />
+      </div>
+      <div className="pointer-events-none absolute top-3 right-3 left-3 z-10 flex flex-col items-center gap-2">
+        <p className="rounded-xl border border-line bg-surface/85 px-3 py-1.5 text-center text-[13px] text-ink-2 backdrop-blur">
+          {t.studio.viewer.hint}
+        </p>
+        {selection.selectedPiece && (
+          <p className="rounded-full bg-lilac px-3 py-1 text-[13px] font-semibold text-lilac-ink">
+            {t.studio.viewer.selected} {t.pattern.pieces[selection.selectedPiece]}
+          </p>
+        )}
+      </div>
+      <ViewerControls active={camera.view} onSelect={camera.showView} />
+      <ExplodeToggle isExploded={selection.isExploded} onToggle={selection.toggleExploded} />
+    </section>
+  );
+}

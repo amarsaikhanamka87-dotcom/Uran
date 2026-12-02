@@ -1,0 +1,75 @@
+import type { Fit, GarmentSpec, MeasurementKey, StylePreset } from "@/types/pattern";
+
+export const MEASUREMENT_FIELDS: { key: MeasurementKey; min: number; max: number }[] = [
+  { key: "chest", min: 70, max: 150 },
+  { key: "waist", min: 55, max: 140 },
+  { key: "hip", min: 75, max: 155 },
+  { key: "length", min: 45, max: 95 },
+  { key: "sleeve", min: 10, max: 70 },
+];
+
+/** Total ease added to body circumference, in cm. */
+export const FIT_EASE: Record<Fit, number> = { slim: 6, regular: 12, oversized: 24 };
+
+/** Sleeve cap height as a share of the average armhole depth. */
+export const CAP_HEIGHT_RATIO: Record<Fit, number> = { slim: 0.62, regular: 0.54, oversized: 0.4 };
+
+/** Extra cap length over the armhole, in cm (knit tees need very little). */
+export const CAP_EASE: Record<Fit, number> = { slim: 1, regular: 0.8, oversized: 0.4 };
+
+export const DEFAULT_SPEC: GarmentSpec = {
+  measurements: { chest: 96, waist: 82, hip: 98, length: 70, sleeve: 22 },
+  style: { fit: "regular", neckline: "crew", seamAllowance: 1 },
+};
+
+export const STYLE_PRESETS: StylePreset[] = [
+  {
+    slug: "relaxed-crew-tee",
+    spec: {
+      measurements: { chest: 96, waist: 84, hip: 98, length: 70, sleeve: 22 },
+      style: { fit: "regular", neckline: "crew", seamAllowance: 1 },
+    },
+  },
+  {
+    slug: "slim-v-neck",
+    spec: {
+      measurements: { chest: 92, waist: 76, hip: 94, length: 66, sleeve: 20 },
+      style: { fit: "slim", neckline: "vneck", seamAllowance: 1 },
+    },
+  },
+  {
+    slug: "oversized-long-sleeve",
+    spec: {
+      measurements: { chest: 100, waist: 88, hip: 102, length: 74, sleeve: 58 },
+      style: { fit: "oversized", neckline: "crew", seamAllowance: 1.5 },
+    },
+  },
+];
+
+export const CANVAS_PX_PER_CM = 8;
+export const CANVAS_GAP_CM = 8;
+export const ZOOM_LEVELS = [0.5, 0.75, 1, 1.25, 1.5, 2, 3];
+
+export const FABRIC_WIDTH_CM = 150;
+export const CM_PER_YARD = 91.44;
+
+export const A4_MM = { width: 210, height: 297, margin: 10, overlap: 10 };
+
+/** 3D preview: neck point height on the dress form (m); allowed sleeve hang angle from vertical (set by the cap height). */
+export const VIEWER = { neckY: 1.45, sleeveAngleMinDeg: 40, sleeveAngleMaxDeg: 75, cameraDistance: 3.1, fov: 30 };
+
+export const FABRIC_COLORS = [
+  { name: "Oat", hex: "#e6dac2" },
+  { name: "White", hex: "#f2f1ec" },
+  { name: "Sage", hex: "#9db89e" },
+  { name: "Lilac", hex: "#c4b5f8" },
+  { name: "Terracotta", hex: "#c46a4e" },
+  { name: "Navy", hex: "#283552" },
+  { name: "Black", hex: "#232323" },
+];
+
+/** Exploded view distances (m), travelled while each piece unfolds flat. Front/back along the chest axis, sleeves out to the side and down their arm, collar up. */
+export const EXPLODE = { front: 0.3, back: 0.3, collarLift: 0.16, sleeveLateral: 0.3, sleeveAlong: 0.05 };
+
+/** Finished rib neckband width (cm); the cut band is twice this, folded. Shared by the 2D draft and the 3D collar. */
+export const NECKBAND_FINISHED_CM = 2.5;

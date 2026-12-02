@@ -1,0 +1,21 @@
+import { fillTemplate } from "@/lib/i18n/fillTemplate";
+import { useDictionary } from "@/lib/i18n/useDictionary";
+import type { DraftedPattern } from "@/types/pattern";
+
+/** Floating note: armhole vs sleeve-cap length, so the user can see the sleeve fits. */
+export default function FitNote({ pattern }: { pattern: DraftedPattern }) {
+  const t = useDictionary().studio.canvas;
+  const capEase = pattern.sleeveCapLength - pattern.armholeLength;
+  const isMatched = capEase >= 0 && capEase <= 2;
+  const ease = `${capEase >= 0 ? "+" : ""}${capEase.toFixed(1)}`;
+
+  return (
+    <p className="absolute top-3 left-3 z-10 max-w-[calc(100%-1.5rem)] rounded-xl border border-line bg-surface/90 px-3 py-1.5 text-[13px] text-ink-2 backdrop-blur">
+      {fillTemplate(t.fitNote, { armhole: pattern.armholeLength.toFixed(1), cap: pattern.sleeveCapLength.toFixed(1) })}
+      {" · "}
+      <span className={isMatched ? "font-semibold text-ink" : "font-semibold text-amber-500"}>
+        {fillTemplate(t.ease, { ease })} {isMatched ? "✓" : "!"}
+      </span>
+    </p>
+  );
+}

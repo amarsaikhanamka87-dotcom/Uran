@@ -1,0 +1,100 @@
+export type Fit = "slim" | "regular" | "oversized";
+export type Neckline = "crew" | "vneck";
+export type SeamAllowance = 1 | 1.5;
+
+export type MeasurementKey = "chest" | "waist" | "hip" | "length" | "sleeve";
+
+export type Measurements = Record<MeasurementKey, number>;
+
+export type StyleOptions = {
+  fit: Fit;
+  neckline: Neckline;
+  seamAllowance: SeamAllowance;
+};
+
+export type GarmentSpec = {
+  measurements: Measurements;
+  style: StyleOptions;
+};
+
+export type Point = { x: number; y: number };
+
+/** One edge of a pattern outline, drawn along the seam line (not the cut line). */
+export type OutlineSegment =
+  | { kind: "line"; to: Point; onFold?: boolean; isHem?: boolean }
+  | { kind: "cubic"; c1: Point; c2: Point; to: Point; onFold?: boolean; isHem?: boolean };
+
+export type Notch = { at: Point; angle: number; count: 1 | 2 };
+
+export type DimensionKind = "quarterChest" | "length" | "shoulder" | "bicep" | "cap" | "bandLength" | "bandWidth";
+
+export type Dimension = { from: Point; to: Point; kind: DimensionKind; value: number; offset: number };
+
+/** Pattern pieces, shared by the 2D pattern and the 3D garment (both sleeves map to "sleeve"). */
+export type PieceId = "front" | "back" | "sleeve" | "neckband";
+
+export type PieceDraft = {
+  id: PieceId;
+  cut: "fold" | "pair" | "single";
+  /** Extra dashed guide lines inside the piece, e.g. the neckband fold line. */
+  guides?: { from: Point; to: Point }[];
+  start: Point;
+  outline: OutlineSegment[];
+  notches: Notch[];
+  grainline: { from: Point; to: Point };
+  labelAt: Point;
+  dimensions: Dimension[];
+};
+
+export type Bounds = { minX: number; minY: number; maxX: number; maxY: number };
+
+export type PatternPiece = PieceDraft & {
+  seamPath: string;
+  cutPath: string;
+  /** Cut line as a polygon (cm), same order as the flattened seam outline. */
+  cutPoints: Point[];
+  allowance: number;
+  bounds: Bounds;
+  /** Canvas position (cm) of the piece's top-left cut corner. */
+  origin: Point;
+};
+
+export type BodiceBlock = {
+  chestHalf: number;
+  waistHalf: number;
+  hemHalf: number;
+  neckWidth: number;
+  shoulderLength: number;
+  shoulderDrop: number;
+  armholeDepth: number;
+  waistLevel: number;
+  length: number;
+  frontNeckDepth: number;
+  backNeckDepth: number;
+  dropShoulder: number;
+};
+
+export type DraftedPattern = {
+  pieces: PatternPiece[];
+  width: number;
+  height: number;
+  armholeLength: number;
+  sleeveCapLength: number;
+  necklineLength: number;
+};
+
+export type SewingStep = { title: string; detail: string };
+
+export type PromptTag = { field: "fit" | "neckline" | "sleeve" | "length" | "knit" | MeasurementKey; value?: string | number };
+
+export type YardageEstimate = {
+  fabricWidthCm: number;
+  lengthCm: number;
+  yards: number;
+  meters: number;
+};
+
+export type PresetSlug = "relaxed-crew-tee" | "slim-v-neck" | "oversized-long-sleeve";
+
+/** Text (label, description, prompt) lives in the dictionaries under studio.presets[slug]. */
+export type StylePreset = { slug: PresetSlug; spec: GarmentSpec };

@@ -1,0 +1,89 @@
+import type { RefObject } from "react";
+import { CANVAS_GAP_CM, CANVAS_PX_PER_CM } from "@/lib/constants";
+import { useDictionary } from "@/lib/i18n/useDictionary";
+import type { DraftedPattern, PieceId } from "@/types/pattern";
+import type { ExportMessageKey } from "../_features/usePatternExport";
+import { useElementWidth } from "../_features/useElementWidth";
+import { useScrollToPiece } from "../_features/useScrollToPiece";
+import CanvasLegend from "./CanvasLegend";
+import FitNote from "./FitNote";
+import PatternPieceSvg from "@/components/pattern/PatternPieceSvg";
+import ScaleBar from "./ScaleBar";
+import ZoomControls from "./ZoomControls";
+
+type PatternCanvasProps = {
+  pattern: DraftedPattern;
+  svgRef: RefObject<SVGSVGElement | null>;
+  message: ExportMessageKey | null;
+  isHidden: boolean;
+  selectedPiece: PieceId | null;
+  onSelectPiece: (piece: PieceId) => void;
+  view: {
+    zoom: number;
+    showDimensions: boolean;
+    canZoomIn: boolean;
+    canZoomOut: boolean;
+    zoomIn: () => void;
+    zoomOut: () => void;
+    resetZoom: () => void;
+    toggleDimensions: () => void;
+  };
+};
+
+export default function PatternCanvas(props: PatternCanvasProps) {
+  const { pattern, svgRef, message, isHidden, view, selectedPiece, onSelectPiece } = props;
+  const t = useDictionary();
+  const { element: viewport, setElement: setViewport, width: viewportWidth } = useElementWidth<HTMLDivElement>();
+  useScrollToPiece(viewport, selectedPiece);
+  // 100% = the whole pattern fits the panel width; zoom buttons scale from there.
+  const fitScale = viewportWidth > 0 ? Math.min(CANVAS_PX_PER_CM, (viewportWidth - 48) / pattern.width) : CANVAS_PX_PER_CM;
+  const scale = fitScale * view.zoom;
+
+  return (
+    <section aria-label={t.studio.header.viewPattern} className={`relative min-h-[70vh] min-w-0 flex-1 flex-col lg:min-h-0 ${isHidden ? "hidden" : "flex"}`}>
+      <FitNote pattern={pattern} />
+      <div ref={setViewport} className="dot-grid flex-1 overflow-auto">
+        <div className="flex min-h-full w-max min-w-full items-center px-6 pt-16 pb-20">
+          <svg
+            ref={svgRef}
+            viewBox={`0 0 ${pattern.width} ${pattern.height}`}
+            width={pattern.width * scale}
+            height={pattern.height * scale}
+            role="img"
+            aria-label="Sewing pattern pieces: front bodice, back bodice and sleeve"
+            className="mx-auto shrink-0 text-[color:var(--piece-stroke)]"
+          >
+            {pattern.pieces.map((piece) => (
+              <PatternPieceSvg
+                key={piece.id}
+                piece={piece}
+                showDimensions={view.showDimensions}
+                labels={t.pattern}
+                isSelected={piece.id === selectedPiece}
+                onSelect={() => onSelectPiece(piece.id)}
+              />
+            ))}
+            <ScaleBar x={CANVAS_GAP_CM} y={pattern.height - 2.5} />
+          </svg>
+        </div>
+      </div>
+      {message && (
+        <p
+          aria-live="polite"
+          className="absolute bottom-16 left-1/2 z-10 max-w-[90%] -translate-x-1/2 rounded-2xl bg-lilac px-4 py-2.5 text-center text-[14px] font-semibold text-lilac-ink shadow-lg"
+        >
+          {t.studio.exportMessages[message]}
+        </p>
+      )}
+      <CanvasLegend showDimensions={view.showDimensions} onToggleDimensions={view.toggleDimensions} />
+      <ZoomControls
+        zoom={view.zoom}
+        canZoomIn={view.canZoomIn}
+        canZoomOut={view.canZoomOut}
+        onZoomIn={view.zoomIn}
+        onZoomOut={view.zoomOut}
+        onReset={view.resetZoom}
+      />
+    </section>
+  );
+}

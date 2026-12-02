@@ -1,0 +1,60 @@
+import type { BodiceBlock, Notch, PieceDraft, Point } from "@/types/pattern";
+import { armholeCurve } from "./armholeCurve";
+import { pointAtLength } from "./pointAtLength";
+import { sampleCubic } from "./sampleCubic";
+
+/** Half bodice (front or back), placed with the centre fold on x = 0 and the neck point on y = 0. */
+export function draftBodice(block: BodiceBlock, side: "front" | "back", isVNeck: boolean): PieceDraft {
+  const isFront = side === "front";
+  const neckDepth = isFront ? block.frontNeckDepth : block.backNeckDepth;
+  const { tip, underarm, c1, c2 } = armholeCurve(block, side);
+  const neckPoint: Point = { x: block.neckWidth, y: 0 };
+  const centreNeck: Point = { x: 0, y: neckDepth };
+  const waist: Point = { x: block.waistHalf, y: block.waistLevel };
+  const hem: Point = { x: block.hemHalf, y: block.length };
+  const centreHem: Point = { x: 0, y: block.length };
+
+  const neckSegment =
+    isFront && isVNeck
+      ? { kind: "line" as const, to: neckPoint }
+      : {
+          kind: "cubic" as const,
+          c1: { x: block.neckWidth * 0.55, y: neckDepth },
+          c2: { x: block.neckWidth * 0.97, y: neckDepth * 0.45 },
+          to: neckPoint,
+        };
+
+  const armhole = sampleCubic(underarm, c2, c1, tip);
+  const armNotch = pointAtLength(armhole, isFront ? 8 : 9);
+  const notches: Notch[] = [
+    // Sampled from the underarm upward, so flip the angle to match the clockwise outline.
+    { at: armNotch.point, angle: armNotch.angle + Math.PI, count: isFront ? 1 : 2 },
+    { at: waist, angle: Math.atan2(hem.y - waist.y, hem.x - waist.x), count: 1 },
+  ];
+
+  const narrowest = Math.min(block.chestHalf, block.waistHalf, block.hemHalf);
+  const grainX = narrowest * 0.74;
+
+  return {
+    id: side,
+    cut: "fold",
+    start: centreNeck,
+    outline: [
+      neckSegment,
+      { kind: "line", to: tip },
+      { kind: "cubic", c1, c2, to: underarm },
+      { kind: "line", to: waist },
+      { kind: "line", to: hem },
+      { kind: "line", to: centreHem, isHem: true },
+      { kind: "line", to: centreNeck, onFold: true },
+    ],
+    notches,
+    grainline: { from: { x: grainX, y: block.armholeDepth + 4 }, to: { x: grainX, y: block.length - 8 } },
+    labelAt: { x: narrowest * 0.4, y: block.armholeDepth + (block.length - block.armholeDepth) * 0.35 },
+    dimensions: [
+      { from: { x: 0, y: underarm.y }, to: underarm, kind: "quarterChest", value: block.chestHalf, offset: 0 },
+      { from: { x: 0, y: 0 }, to: centreHem, kind: "length", value: block.length, offset: -3 },
+      { from: neckPoint, to: tip, kind: "shoulder", value: block.shoulderLength, offset: 1.6 },
+    ],
+  };
+}

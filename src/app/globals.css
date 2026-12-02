@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-onest), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-app: var(--app);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-canvas: var(--canvas);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-lilac: var(--lilac);
+  --color-lilac-soft: var(--lilac-soft);
+  --color-lilac-ink: var(--lilac-ink);
+}
+
+/* Studio palette: light tokens, then dark overrides (dark is the default theme). */
+.studio {
+  --app: #f6faf7;
+  --surface: #ffffff;
+  --surface-2: #edf5f0;
+  --canvas: #e9f2ec;
+  --ink: #142e23;
+  --ink-2: #3f5a4e;
+  --ink-3: #69837a;
+  --line: #d3e2d9;
+  --line-strong: #9fb6a9;
+  --lilac: #b7a4f5;
+  --lilac-soft: #ece6fe;
+  --lilac-ink: #1a1240;
+  --piece-fill: #f3effe;
+  --piece-stroke: #142e23;
+  --seam: #8a80bd;
+  --grain: #6a52c7;
+  --dim: #2f7a52;
+  --dot: #c9dacf;
+  --stage-glow: #ffffff;
+}
+
+.studio.dark {
+  --app: #0f1a15;
+  --surface: #15231c;
+  --surface-2: #1c2e25;
+  --canvas: #12211a;
+  --ink: #f1f7f3;
+  --ink-2: #c3d4ca;
+  --ink-3: #94ab9f;
+  --line: #2f473b;
+  --line-strong: #5f7d6d;
+  --lilac: #c4b5f8;
+  --lilac-soft: #2c2650;
+  --lilac-ink: #1a1240;
+  --piece-fill: #232036;
+  --piece-stroke: #e9f3ed;
+  --seam: #8e86b8;
+  --grain: #c4b5f8;
+  --dim: #7fc4a0;
+  --dot: #1f3329;
+  --stage-glow: #24402f;
+}
+
+body {
+  background: #0f1a15;
+  color: #e9f3ed;
+}
+
+/* 3D stage: soft spotlight behind the dress form. */
+.stage {
+  background: radial-gradient(ellipse at 50% 35%, var(--stage-glow) 0%, var(--canvas) 70%);
+}
+
+.dot-grid {
+  background-color: var(--canvas);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}

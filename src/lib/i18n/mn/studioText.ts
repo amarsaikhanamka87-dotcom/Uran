@@ -1,0 +1,77 @@
+import type { Dictionary } from "@/types/i18n";
+
+export const studioText: Dictionary["studio"] = {
+  header: { back: "Нүүр", light: "Цайвар", dark: "Бараан", svg: "SVG", print: "Хэвлэх", view3d: "3D", viewPattern: "Хээ", viewSplit: "Хоёулаа" },
+  tabs: { describe: "Тайлбар", customize: "Загвар", measure: "Хэмжээ", sewing: "Оёх" },
+  describe: {
+    title: "Хувцсаа тайлбарлах",
+    placeholder: "Жишээ: сул, дугуй захтай, богино ханцуйтай подволк",
+    hint: "Тохирц, зах, ханцуй болон «цээж 100» гэх мэт тоог танина.",
+    apply: "Хэрэглэх",
+    reading: "Уншиж байна…",
+    found: "Танисан",
+    presets: "Эсвэл бэлэн загвараас эхлэх",
+  },
+  customize: {
+    garment: "Хувцас",
+    garmentName: "Сүлжмэл подволк",
+    fit: "Тохирц",
+    neckline: "Зах",
+    seamAllowance: "Оёдлын нэмэгдэл",
+    fabric: "Даавууны өнгө",
+    fabricHint: "Зөвхөн 3D харагдацад нөлөөлнө.",
+  },
+  measure: { title: "Таны хэмжээ", hint: "Биеийн хэмжээг см-ээр. Тохирцын чөлөөг автоматаар нэмнэ.", decrease: "Багасгах", increase: "Нэмэх", unit: "см" },
+  measurements: { chest: "Цээж", waist: "Бэлхүүс", hip: "Ташаа", length: "Хувцасны урт", sleeve: "Ханцуйн урт" },
+  fitNames: { slim: "Бариу", regular: "Энгийн", oversized: "Том" },
+  necklineNames: { crew: "Дугуй", vneck: "V зах" },
+  title: {
+    fit: { slim: "Бариу", regular: "Сул", oversized: "Том" },
+    neck: { crew: "дугуй захтай", vneck: "V захтай" },
+    garment: { short: "подволк", long: "урт ханцуйтай подволк" },
+  },
+  tags: { fit: "Тохирц", neckline: "Зах", sleeve: "Ханцуй", length: "Урт", knit: "Сүлжмэл даавуу" },
+  canvas: {
+    fitNote: "Суга {armhole} см · Ханцуйн толгой {cap} см",
+    ease: "чөлөө {ease} см",
+    legend: "Тайлбар",
+    dimensions: "Хэмжээ",
+    cutLine: "Зүсэх шугам",
+    seamLine: "Оёх шугам",
+    grainline: "Утасны чиглэл",
+    dimension: "Хэмжээ",
+    notches: "Тэмдэг: 1 = урд · 2 = ар",
+    zoomIn: "Томруулах",
+    zoomOut: "Жижигрүүлэх",
+    reset: "Анхны хэмжээ",
+  },
+  viewer: {
+    hint: "Хувцас дээр дарж хэсгүүдийг салгана. Чирж эргүүлнэ.",
+    selected: "Сонгосон:",
+    explode: "Хэсгүүдийг салгах",
+    assemble: "Нийлүүлэх",
+    note: "3D нь ойролцоо харагдац юм.", front: "Урд", side: "Хажуу", back: "Ар", reset: "Буцаах", loading: "3D ачаалж байна…" },
+  exportMessages: {
+    svgDone: "SVG бодит хэмжээгээр татагдлаа (1 нэгж = 1 см).",
+    svgError: "SVG үүсгэж чадсангүй. Дахин оролдоно уу.",
+    printOpened: "Хэвлэх хуудас нээгдлээ. 100% хэмжээгээр «Save as PDF» сонгоно уу.",
+    printBlocked: "Хөтөч шинэ цонхыг хаасан байна. Pop-up зөвшөөрөөд дахин оролдоно уу.",
+  },
+  presets: {
+    "relaxed-crew-tee": {
+      label: "Сул дугуй захтай",
+      description: "Өдөр тутмын богино ханцуйтай, резин дугуй захтай подволк.",
+      prompt: "Сул, дугуй захтай, богино ханцуйтай подволк",
+    },
+    "slim-v-neck": {
+      label: "Бариу V зах",
+      description: "Биед наалдсан, V захтай, бэлхүүсээрээ нарийссан подволк.",
+      prompt: "Бариу, V захтай, богино ханцуйтай подволк",
+    },
+    "oversized-long-sleeve": {
+      label: "Том урт ханцуйтай",
+      description: "Унжуу мөртэй, урт ханцуйтай, том хэлбэрийн цамц.",
+      prompt: "Том, дугуй захтай, урт ханцуйтай цамц",
+    },
+  },
+};

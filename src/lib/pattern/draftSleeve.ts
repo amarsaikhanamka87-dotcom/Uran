@@ -1,0 +1,54 @@
+import { CAP_EASE, CAP_HEIGHT_RATIO } from "@/lib/constants";
+import type { BodiceBlock, GarmentSpec, PieceDraft, Point } from "@/types/pattern";
+import { armholeLength } from "./armholeLength";
+import { fitSleeveCap } from "./fitSleeveCap";
+import { pointAtLength } from "./pointAtLength";
+import { sampleCubic } from "./sampleCubic";
+import { sleeveCapHalf } from "./sleeveCapHalf";
+
+/** Sleeve with the cap top at (0, 0). Cap halves are sized to the front and back armhole lengths. */
+export function draftSleeve(block: BodiceBlock, { measurements, style }: GarmentSpec): PieceDraft {
+  const capHeight = CAP_HEIGHT_RATIO[style.fit] * (block.armholeDepth - block.shoulderDrop);
+  const halfEase = CAP_EASE[style.fit] / 2;
+  const frontWidth = fitSleeveCap(armholeLength(block, "front") + halfEase, capHeight, "front");
+  const backWidth = fitSleeveCap(armholeLength(block, "back") + halfEase, capHeight, "back");
+  const front = sleeveCapHalf(frontWidth, capHeight, "front");
+  const back = sleeveCapHalf(backWidth, capHeight, "back");
+
+  const length = Math.max(capHeight + 5, measurements.sleeve - block.dropShoulder);
+  const taper = length <= 30 ? 0.88 : Math.max(0.5, 0.88 - (length - 30) * 0.012);
+  const frontHem: Point = { x: frontWidth * taper, y: length };
+  const backHem: Point = { x: -backWidth * taper, y: length };
+
+  const backNotch = pointAtLength(sampleCubic(back.underarm, back.lowControl, back.highControl, back.top), 9);
+  const frontNotch = pointAtLength(sampleCubic(front.underarm, front.lowControl, front.highControl, front.top), 8);
+  const sideX = Math.max(frontWidth, frontHem.x);
+
+  return {
+    id: "sleeve",
+    cut: "pair",
+    start: back.underarm,
+    outline: [
+      { kind: "cubic", c1: back.lowControl, c2: back.highControl, to: back.top },
+      { kind: "cubic", c1: front.highControl, c2: front.lowControl, to: front.underarm },
+      { kind: "line", to: frontHem },
+      { kind: "line", to: backHem, isHem: true },
+      { kind: "line", to: back.underarm },
+    ],
+    notches: [
+      { at: backNotch.point, angle: backNotch.angle, count: 2 },
+      { at: frontNotch.point, angle: frontNotch.angle + Math.PI, count: 1 },
+      { at: back.top, angle: 0, count: 1 },
+    ],
+    grainline: {
+      from: { x: frontHem.x * 0.55, y: capHeight + 1.5 },
+      to: { x: frontHem.x * 0.55, y: Math.max(capHeight + 4, length - 3.5) },
+    },
+    labelAt: { x: -backWidth * 0.2, y: capHeight + Math.min(6, (length - capHeight) * 0.45) },
+    dimensions: [
+      { from: back.underarm, to: front.underarm, kind: "bicep", value: frontWidth + backWidth, offset: 0 },
+      { from: { x: sideX, y: 0 }, to: { x: sideX, y: length }, kind: "length", value: length, offset: 2.5 },
+      { from: { x: -backWidth, y: 0 }, to: back.underarm, kind: "cap", value: capHeight, offset: -2.5 },
+    ],
+  };
+}

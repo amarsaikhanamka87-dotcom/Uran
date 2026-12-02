@@ -1,0 +1,26 @@
+import type { Dictionary } from "@/types/i18n";
+
+export const patternText: Dictionary["pattern"] = {
+  pieces: { front: "УРД", back: "АР", sleeve: "ХАНЦУЙ", neckband: "ЗАХ" },
+  cut: { fold: "НУГАЛААН ДЭЭР 1", pair: "2 ШИРХЭГ (ТОЛИЙН)", single: "1 ШИРХЭГ · РЕЗИН" },
+  allowance: "Оёдол {sa} см орсон · Доод зах 2.5 см",
+  placeOnFold: "НУГАЛААН ДЭЭР ТАВЬ",
+  foldLine: "нугалах шугам",
+  grainline: "УТАСНЫ ЧИГЛЭЛ",
+  dims: {
+    quarterChest: "¼ цээж {value} см",
+    length: "Урт {value} см",
+    shoulder: "Мөр {value} см",
+    bicep: "Шуу {value} см",
+    cap: "Толгой {value} см",
+    bandLength: "Тууз {value} см",
+    bandWidth: "{value} см",
+  },
+  print: {
+    title: "Оёдлын хээ – A4 хуудас",
+    intro: "100% / Actual size-аар хэвлэнэ («fit to page» биш). Файл болгох бол «Save as PDF» сонгоно. Шалгах дөрвөлжин яг 5 см эсэхийг шалгаад, хуудас бүрийн нэг захыг хайчилж, тасархай давхцлын дагуу наана.",
+    square: "5 × 5 см шалгах дөрвөлжин",
+    map: "Хуудасны зураг ({columns} × {rows} хуудас):",
+    tile: "{name} · мөр {row}/{rows} · багана {column}/{columns} · давхцал 1 см",
+  },
+};

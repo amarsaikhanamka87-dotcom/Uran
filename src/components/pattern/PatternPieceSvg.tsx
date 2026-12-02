@@ -1,0 +1,74 @@
+import { fillTemplate } from "@/lib/i18n/fillTemplate";
+import type { Dictionary } from "@/types/i18n";
+import type { PatternPiece } from "@/types/pattern";
+import DimensionLine from "./DimensionLine";
+import FoldMarker from "./FoldMarker";
+import GrainlineArrow from "./GrainlineArrow";
+import NotchMark from "./NotchMark";
+import PieceGuides from "./PieceGuides";
+
+type PatternPieceSvgProps = {
+  piece: PatternPiece;
+  showDimensions: boolean;
+  labels: Dictionary["pattern"];
+  isSelected?: boolean;
+  onSelect?: () => void;
+};
+
+export default function PatternPieceSvg({ piece, showDimensions, labels, isSelected = false, onSelect }: PatternPieceSvgProps) {
+  const { origin, bounds, labelAt } = piece;
+  const pieceHeight = bounds.maxY - bounds.minY;
+  const interactive = onSelect
+    ? {
+        role: "button",
+        tabIndex: 0,
+        "aria-pressed": isSelected,
+        "aria-label": labels.pieces[piece.id],
+        onClick: onSelect,
+        onKeyDown: (event: React.KeyboardEvent) => {
+          if (event.key === "Enter" || event.key === " ") onSelect();
+        },
+        style: { cursor: "pointer", outline: "none" },
+      }
+    : {};
+
+  return (
+    <g transform={`translate(${origin.x - bounds.minX} ${origin.y - bounds.minY})`} data-piece={piece.id} {...interactive}>
+      <path d={piece.cutPath} style={{ fill: "var(--piece-fill, #ffffff)" }} stroke="currentColor" strokeWidth={0.08} strokeLinejoin="round" />
+      {isSelected && (
+        // UI-only highlight; stripped from SVG/PDF exports (data-ui).
+        <path data-ui="true" d={piece.cutPath} style={{ fill: "var(--lilac)", fillOpacity: 0.16, stroke: "var(--lilac)" }} strokeWidth={0.35} strokeLinejoin="round" />
+      )}
+      <path d={piece.seamPath} fill="none" style={{ stroke: "var(--seam, #64748b)" }} strokeWidth={0.05} strokeDasharray="0.4 0.25" />
+      {piece.guides && <PieceGuides guides={piece.guides} label={labels.foldLine} />}
+      {piece.notches.map((notch, index) => (
+        <NotchMark key={index} notch={notch} length={piece.allowance} />
+      ))}
+      <GrainlineArrow from={piece.grainline.from} to={piece.grainline.to} label={labels.grainline} />
+      {piece.cut === "fold" && (
+        <FoldMarker top={bounds.minY + pieceHeight * 0.3} bottom={bounds.minY + pieceHeight * 0.7} label={labels.placeOnFold} />
+      )}
+
+      <g fill="currentColor" textAnchor="middle">
+        <text x={labelAt.x} y={labelAt.y} fontSize={2} fontWeight={700} letterSpacing={0.08}>
+          {labels.pieces[piece.id]}
+        </text>
+        <text x={labelAt.x} y={labelAt.y + 1.5} fontSize={0.95} fontWeight={600}>
+          {labels.cut[piece.cut]}
+        </text>
+        <text x={labelAt.x} y={labelAt.y + 2.6} fontSize={0.7} opacity={0.75}>
+          {fillTemplate(labels.allowance, { sa: piece.allowance })}
+        </text>
+      </g>
+
+      {showDimensions &&
+        piece.dimensions.map((dimension) => (
+          <DimensionLine
+            key={dimension.kind}
+            dimension={dimension}
+            label={fillTemplate(labels.dims[dimension.kind], { value: dimension.value.toFixed(1) })}
+          />
+        ))}
+    </g>
+  );
+}
