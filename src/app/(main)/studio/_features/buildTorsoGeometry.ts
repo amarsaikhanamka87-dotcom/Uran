@@ -1,12 +1,12 @@
 import { BufferGeometry, Float32BufferAttribute } from "three";
 import type { TorsoProfile } from "@/types/garment3d";
-import { torsoPoint } from "./torsoPoint";
+import { dressFormPoint } from "./dressFormPoint";
 
 const SEGMENTS = 112;
 const BODY_ROWS = 90;
 const SHOULDER_ROWS = 36;
 
-/** Lofts the dress-form torso from hem to neck as one closed surface (theta = 0 faces front). */
+/** Lofts the sculpted dress-form torso (`dressFormPoint`) from hem to neck as one closed surface (theta = 0 faces front). */
 export function buildTorsoGeometry(profile: TorsoProfile): BufferGeometry {
   const rowYs: number[] = [];
   for (let i = 0; i <= BODY_ROWS; i++) rowYs.push(profile.hemY + ((profile.shoulderY - profile.hemY) * i) / BODY_ROWS);
@@ -17,7 +17,7 @@ export function buildTorsoGeometry(profile: TorsoProfile): BufferGeometry {
   rowYs.forEach((rowY, row) => {
     for (let column = 0; column <= SEGMENTS; column++) {
       const theta = -Math.PI + (Math.PI * 2 * column) / SEGMENTS;
-      positions.push(...torsoPoint(profile, theta, rowY));
+      positions.push(...dressFormPoint(profile, theta, rowY));
       uvs.push(column / SEGMENTS, row / (rowYs.length - 1));
     }
   });

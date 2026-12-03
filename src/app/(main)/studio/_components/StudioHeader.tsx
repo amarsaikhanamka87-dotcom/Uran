@@ -10,12 +10,15 @@ import { useDictionary } from "@/lib/i18n/useDictionary";
 import type { ViewMode } from "@/types/garment3d";
 import type { Locale } from "@/types/i18n";
 import type { MenuSpec } from "@/types/workspace";
+import type { SaveStatus as Status } from "../_features/useDesignAutosave";
+import SaveStatus from "./SaveStatus";
 import ViewModeToggle from "./ViewModeToggle";
 
 type StudioHeaderProps = {
   title: string;
   locale: Locale;
   isDark: boolean;
+  saveStatus: Status;
   viewMode: ViewMode;
   onViewMode: (mode: ViewMode) => void;
   onToggleTheme: () => void;
@@ -53,6 +56,7 @@ export default function StudioHeader(props: StudioHeaderProps) {
 
   const right = (
     <>
+      <SaveStatus status={props.saveStatus} />
       <ToolButton label={props.isDark ? t.light : t.dark} onClick={props.onToggleTheme}>
         {props.isDark ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
       </ToolButton>

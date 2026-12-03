@@ -36,7 +36,13 @@ stripping (after rewriting `@/` imports to relative `.ts` paths). A canvas chang
   drives the explode progress: translation, morph influence, and showing stitches (sewn) or seam/cut lines (flat).
   The armhole ring (`armholeShape`) is sized so its 3D length equals the 2D armhole. Panels and sleeve caps both
   end on it, and the sleeve's hang angle comes from the cap height (`sleeveFrame`). The mannequin
-  (`bodyProfile`) depends only on measurements, never on fit.
+  (`bodyProfile`) depends only on measurements, never on fit; its arms (`armPose`) take their size from the body
+  but their pose from the sewn sleeve (aimed through the sleeve hem, forearm bent down when the sleeve is short),
+  and `armFitScale` slims them so no sewn garment vertex lies inside an arm. The torso is sculpted inward only
+  (`dressFormPoint`) and carries style tapes. The sewn tee gets display-only drape folds (`drapePoint`, `DRAPE`):
+  outward only, zero above the underarm (so sleeve/band seams stay closed), never on the flat morph target.
+- **Autosave**: the tee design (spec + fabric colour) is kept in browser storage (`useDesignAutosave`, checked
+  with `savedDesignSchema` on load); a `?model=` preset link wins over the saved design.
 - **i18n**: Mongolian is the default. The locale is in the `locale` cookie (`setLocale` server action). Dictionaries
   live in `src/lib/i18n/{mn,en}/`, typed by `Dictionary` in `src/types/i18n.ts`. Server components use
   `getLocale`/`getDictionary`; client components use `useDictionary` under `DictionaryProvider`. Add every new UI

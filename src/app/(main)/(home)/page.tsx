@@ -23,7 +23,7 @@ export default async function HomePage() {
       <main>
         <HomeHero text={t.home.hero} patternText={t.pattern} />
         <HomeStudios text={t.home.studios} />
-        <ModelGrid text={t.home.models} presets={t.studio.presets} patternText={t.pattern} />
+        <ModelGrid text={t.home.models} studioText={t.studio} />
         <HowItWorks text={t.home.how} />
       </main>
       <HomeFooter text={t.home.footer} />

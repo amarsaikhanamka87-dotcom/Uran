@@ -1,41 +1,55 @@
+import { Line } from "@react-three/drei";
+import type { BufferGeometry, Vector3 } from "three";
+import { MANNEQUIN } from "@/lib/constants";
 import type { TorsoProfile } from "@/types/garment3d";
-import type { BufferGeometry } from "three";
+import type { useArmGeometry } from "../_features/useArmGeometry";
+import { useLinenTexture } from "../_features/useLinenTexture";
+import MannequinArm from "./MannequinArm";
+import MannequinStand from "./MannequinStand";
 
-type MannequinModelProps = { profile: TorsoProfile; torso: BufferGeometry };
+type MannequinModelProps = { profile: TorsoProfile; torso: BufferGeometry; tapes: Vector3[][]; arms: ReturnType<typeof useArmGeometry> };
 
-const LINEN = "#d8d3c8";
-const WOOD = "#6e4b30";
-const METAL = "#2b2b2b";
-
-/** Dress form: body torso, neck with a wooden cap, pole and round base. */
-export default function MannequinModel({ profile, torso }: MannequinModelProps) {
+/** Dress form: sculpted linen torso with style tapes, fabric arms, neck with a wooden cap and finial, wooden base plate, tripod stand. */
+export default function MannequinModel({ profile, torso, tapes, arms }: MannequinModelProps) {
+  // Torso UVs run once round the body and once up it: about 5 cm weave tiles.
+  const linenMap = useLinenTexture(18, 15);
   const bottomY = profile.hemY;
+  const capY = profile.neckY + 0.1;
+  const linen = <meshStandardMaterial color={MANNEQUIN.linen} roughness={0.95} map={linenMap ?? undefined} bumpMap={linenMap ?? undefined} bumpScale={0.4} />;
+  const wood = <meshStandardMaterial color={MANNEQUIN.wood} roughness={0.5} />;
 
   return (
     <group>
       <mesh geometry={torso} castShadow receiveShadow>
-        <meshStandardMaterial color={LINEN} roughness={0.95} />
+        {linen}
       </mesh>
+      {tapes.map((points, index) => (
+        <Line key={index} points={points} color={MANNEQUIN.tape} lineWidth={1.3} />
+      ))}
+      {arms.map((arm) => (
+        <MannequinArm key={arm.side} arm={arm} />
+      ))}
       <mesh position={[0, bottomY, 0]} scale={[profile.hem.a, 1, profile.hem.b]}>
         <cylinderGeometry args={[1, 1, 0.012, 48]} />
-        <meshStandardMaterial color={WOOD} roughness={0.6} />
+        {wood}
       </mesh>
       <mesh position={[0, profile.neckY + 0.045, 0]} castShadow>
         <cylinderGeometry args={[profile.neck.a * 0.9, profile.neck.a, 0.09, 40]} />
-        <meshStandardMaterial color={LINEN} roughness={0.95} />
+        {linen}
       </mesh>
-      <mesh position={[0, profile.neckY + 0.1, 0]} castShadow>
+      <mesh position={[0, capY, 0]} castShadow>
         <cylinderGeometry args={[profile.neck.a * 0.62, profile.neck.a * 0.92, 0.025, 40]} />
-        <meshStandardMaterial color={WOOD} roughness={0.5} />
+        {wood}
       </mesh>
-      <mesh position={[0, bottomY / 2, 0]} castShadow>
-        <cylinderGeometry args={[0.012, 0.012, bottomY, 16]} />
-        <meshStandardMaterial color={METAL} metalness={0.6} roughness={0.35} />
+      <mesh position={[0, capY + 0.022, 0]} castShadow>
+        <cylinderGeometry args={[0.006, 0.012, 0.022, 16]} />
+        {wood}
       </mesh>
-      <mesh position={[0, 0.016, 0]} castShadow receiveShadow>
-        <cylinderGeometry args={[0.17, 0.18, 0.032, 64]} />
-        <meshStandardMaterial color={WOOD} roughness={0.55} />
+      <mesh position={[0, capY + 0.04, 0]} castShadow>
+        <sphereGeometry args={[0.014, 20, 14]} />
+        {wood}
       </mesh>
+      <MannequinStand topY={bottomY - 0.006} />
     </group>
   );
 }
