@@ -1,16 +1,17 @@
 import "server-only";
 import type { TeePhotoReading } from "@/types/ai";
 import { AiError } from "./AiError";
+import { readGarment } from "./readGarment";
 import type { EncodedPhoto } from "./readImageField";
-import { readWithClaude } from "./readWithClaude";
-import { readWithOllama } from "./readWithOllama";
 import { teePhotoReadingSchema } from "./schema/teePhotoReadingSchema";
+import { TEE_PHOTO_PROMPT } from "./teePhotoPrompt";
 
-/** Reads garment style from a photo: with Claude when `ANTHROPIC_API_KEY` is set, otherwise with the local Ollama model. */
+/**
+ * First reading of a garment photo: its style, named lengths and cloth. In the studio this only dresses the model; the pattern is
+ * drafted after `checkTryOn` has compared the worn garment with the photo.
+ */
 export async function analyseTeePhoto(photo: EncodedPhoto, signal?: AbortSignal): Promise<TeePhotoReading> {
-  const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
-  const output = apiKey ? await readWithClaude(photo, apiKey, signal) : await readWithOllama(photo, signal);
-
+  const output = await readGarment([photo], { prompt: TEE_PHOTO_PROMPT, schema: teePhotoReadingSchema, ask: "Read this garment." }, signal);
   const reading = teePhotoReadingSchema.safeParse(output);
   if (!reading.success) throw new AiError("unreadable", 502);
   return reading.data;
