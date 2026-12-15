@@ -39,6 +39,12 @@ import { studioText as enStudio } from "./en/studioText";
 import { studio3dText as enStudio3d } from "./en/studio3dText";
 import { wizardText as enWizard } from "./en/wizardText";
 import { workbenchText as enWorkbench } from "./en/workbenchText";
+import { siteText as enSite } from "./en/siteText";
+import { siteText as mnSite } from "./mn/siteText";
+import { siteStudioText as enSiteStudio } from "./en/siteStudioText";
+import { siteStudioText as mnSiteStudio } from "./mn/siteStudioText";
+import { siteDressText as enSiteDress } from "./en/siteDressText";
+import { siteDressText as mnSiteDress } from "./mn/siteDressText";
 
 export function getDictionary(locale: Locale): Dictionary {
   if (locale === "en")
@@ -63,6 +69,9 @@ export function getDictionary(locale: Locale): Dictionary {
       deelPhoto: enDeelPhoto,
       deelHistory: enDeelHistory,
       workbench: enWorkbench,
+      site: enSite,
+      siteStudio: enSiteStudio,
+      siteDress: enSiteDress,
     };
   return {
     home: mnHome,
@@ -85,5 +94,8 @@ export function getDictionary(locale: Locale): Dictionary {
     deelPhoto: mnDeelPhoto,
     deelHistory: mnDeelHistory,
     workbench: mnWorkbench,
+    site: mnSite,
+    siteStudio: mnSiteStudio,
+    siteDress: mnSiteDress,
   };
 }

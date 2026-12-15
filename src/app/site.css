@@ -1,0 +1,75 @@
+/* Home page palette (ocean teal, deep slate ink, cream bands). Scoped to `.site` so the studio keeps its own
+   tokens; Tailwind reads them as `*-sg-*` utilities (`bg-sg-teal`, `text-sg-ink-2`, `font-editorial`, ...). */
+.site {
+  color-scheme: light;
+  --sg-teal: #176b65;
+  --sg-teal-deep: #12534f;
+  --sg-teal-press: #0d4542;
+  --sg-teal-soft: #d8efeb;
+  --sg-ink: #182f3a;
+  --sg-ink-2: #354b55;
+  --sg-mute: #687c84;
+  --sg-mute-2: #7b8d94;
+  --sg-dark: #17333d;
+  --sg-white: #ffffff;
+  --sg-soft: #f5f8f8;
+  --sg-cream: #f8f1e7;
+  --sg-paper-line: #eadfcd;
+  --sg-line: #e2e9e8;
+  --sg-input: #b8cbc8;
+  background-color: var(--sg-white);
+  color: var(--sg-ink);
+}
+
+@theme inline {
+  --color-sg-teal: var(--sg-teal);
+  --color-sg-teal-deep: var(--sg-teal-deep);
+  --color-sg-teal-press: var(--sg-teal-press);
+  --color-sg-teal-soft: var(--sg-teal-soft);
+  --color-sg-ink: var(--sg-ink);
+  --color-sg-ink-2: var(--sg-ink-2);
+  --color-sg-mute: var(--sg-mute);
+  --color-sg-mute-2: var(--sg-mute-2);
+  --color-sg-dark: var(--sg-dark);
+  --color-sg-white: var(--sg-white);
+  --color-sg-soft: var(--sg-soft);
+  --color-sg-cream: var(--sg-cream);
+  --color-sg-paper-line: var(--sg-paper-line);
+  --color-sg-line: var(--sg-line);
+  --color-sg-input: var(--sg-input);
+  --font-editorial: var(--font-instrument), var(--font-cormorant), Georgia, serif;
+  --shadow-sg-1: rgba(23, 51, 61, 0.08) 0 1px 3px;
+  --shadow-sg-2: rgba(23, 51, 61, 0.08) 0 8px 24px, rgba(23, 51, 61, 0.04) 0 2px 6px;
+  --ease-sg: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html:has(.site) {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.site) {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes site-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.site-progress {
+  transform-origin: left;
+  animation: site-progress 1.8s var(--ease-sg) forwards;
+}
+
+.site-track {
+  scrollbar-width: none;
+}
+.site-track::-webkit-scrollbar {
+  display: none;
+}

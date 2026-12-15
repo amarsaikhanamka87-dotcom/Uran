@@ -14,6 +14,9 @@ import type { deelPhotoText } from "@/lib/i18n/en/deelPhotoText";
 import type { deelHistoryText } from "@/lib/i18n/en/deelHistoryText";
 import type { patternText } from "@/lib/i18n/en/patternText";
 import type { sewingText } from "@/lib/i18n/en/sewingText";
+import type { siteText } from "@/lib/i18n/en/siteText";
+import type { siteDressText } from "@/lib/i18n/en/siteDressText";
+import type { siteStudioText } from "@/lib/i18n/en/siteStudioText";
 import type { studioText } from "@/lib/i18n/en/studioText";
 import type { studio3dText } from "@/lib/i18n/en/studio3dText";
 import type { wizardText } from "@/lib/i18n/en/wizardText";
@@ -42,4 +45,7 @@ export type Dictionary = {
   deelFeature: typeof deelFeatureText;
   deelGuide: typeof deelGuideText;
   workbench: typeof workbenchText;
+  site: typeof siteText;
+  siteStudio: typeof siteStudioText;
+  siteDress: typeof siteDressText;
 };
