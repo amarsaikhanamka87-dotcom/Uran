@@ -19,6 +19,7 @@ import type { siteDressText } from "@/lib/i18n/en/siteDressText";
 import type { siteStudioText } from "@/lib/i18n/en/siteStudioText";
 import type { studioText } from "@/lib/i18n/en/studioText";
 import type { studio3dText } from "@/lib/i18n/en/studio3dText";
+import type { tryOnText } from "@/lib/i18n/en/tryOnText";
 import type { wizardText } from "@/lib/i18n/en/wizardText";
 import type { workbenchText } from "@/lib/i18n/en/workbenchText";
 
@@ -36,6 +37,7 @@ export type Dictionary = {
   pattern: typeof patternText;
   wizard: typeof wizardText;
   photo: typeof photoText;
+  tryOn: typeof tryOnText;
   deelPhoto: typeof deelPhotoText;
   deelHistory: typeof deelHistoryText;
   dress: typeof dressText;
